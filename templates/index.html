@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Webscraping Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Product Search</h1>
+        
+        <form method="POST" class="search-box">
+            <input type="text" name="search" placeholder="Search by title" value="{{ search }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="grid">
+            {% for p in products %}
+            <div class="card">
+                <img src="{{ p['Image'] }}" alt="{{ p['Title'] }}">
+                <h3>{{ p['Title'] }}</h3>
+                <p><strong>Price:</strong> {{ p['Price'] }}</p>
+                <p><strong>Rating:</strong> {{ p['Rating'] }}</p>
+                <a href="{{ p['URL'] }}" target="_blank">View Product</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
